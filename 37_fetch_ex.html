@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #f4f6f9;
+        font-family: "Pretendard", sans-serif;
+        color: #1e293b;
+      }
+
+      /* 전체를 감싸는 깔끔한 카드 박스 */
+      body > div {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        width: 360px;
+        padding: 36px 32px;
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+
+      h2 {
+        margin: 0 0 6px 0;
+        font-size: 22px;
+        font-weight: 800;
+        text-align: center;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+      }
+
+      /* 라벨 + 입력창 그룹 */
+      body > div > div {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+      }
+
+      input,
+      select {
+        width: 100%;
+        height: 44px;
+        padding: 0 14px;
+        font-size: 15px;
+        font-weight: 500;
+        font-family: "Pretendard", sans-serif;
+        color: #1e293b;
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        outline: none;
+        transition: all 0.2s ease;
+      }
+
+      input:focus,
+      select:focus {
+        background-color: #ffffff;
+        border-color: #f056abec;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+      }
+
+      select {
+        appearance: none;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        background-size: 16px;
+        padding-right: 38px;
+      }
+
+      #applyBtn {
+        margin-top: 8px;
+        height: 46px;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: "Pretendard", sans-serif;
+        color: #ffffff;
+        background-color: #f056abec;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          transform 0.1s ease;
+      }
+
+      #applyBtn:hover {
+        background-color: #f056abec;
+      }
+
+      #applyBtn:active {
+        transform: scale(0.98);
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h2>동아리 신청하기</h2>
+      <div>
+        <label for="">학생이름</label>
+        <input type="text " name="" id="studentName" />
+      </div>
+      <div>
+        <label for="">동아리 선택</label>
+        <select name="" id="clubSelect"></select>
+      </div>
+      <button id="applyBtn">신청제출</button>
+    </div>
+    <script>
+      //연동
+      const studentName = document.getElementById("studentName");
+      const clubSelect = document.getElementById("clubSelect");
+      const applyBtn = document.getElementById("applyBtn");
+
+      const url = "http://localhost:3000/club";
+      //이벤트 핸들러
+      applyBtn.addEventListener("click", () => {
+        applyAction();
+      });
+      //3. 화면에 select 뿌리기
+      function loadPage(url) {
+        //fetch(,).then((response)=>response.json()).then((json)=> 랜더링함수)
+        let trTags = ["<option value = ''>---동아리를 선택하세요---</option>"];
+        fetch(url)
+          .then((response) => response.json())
+          .then((json) => {});
+      }
+    </script>
+  </body>
+</html>

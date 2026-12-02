@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #fffdf5; /* 아주 연한 크림 아이보리 배경 */
+        font-family: "Pretendard", sans-serif;
+      }
+
+      div {
+        display: flex;
+        gap: 12px;
+      }
+
+      button {
+        padding: 12px 24px;
+        font-size: 15px;
+        font-weight: 700;
+        border-radius: 16px;
+        border: 1.5px solid #fde68a;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 3px 0 #fde68a;
+      }
+
+      button:hover {
+        transform: translateY(-3px);
+      }
+
+      button:active {
+        transform: translateY(2px);
+        box-shadow: none;
+      }
+
+      /* 1. 조회 - 부드러운 바닐라 크림 옐로우 */
+      #get_btn {
+        background-color: #fefce8;
+        color: #854d0e;
+      }
+      #get_btn:hover {
+        background-color: #fef9c3;
+      }
+
+      /* 2. 생성 - 화사한 레몬 옐로우 */
+      #post_btn {
+        background-color: #fef08a;
+        color: #713f12;
+        border-color: #facc15;
+        box-shadow: 0 3px 0 #facc15;
+      }
+      #post_btn:hover {
+        background-color: #fde047;
+      }
+
+      /* 3. 수정 - 따뜻한 꿀/망고 옐로우 */
+      #put_btn {
+        background-color: #fde68a;
+        color: #78350f;
+        border-color: #fbbf24;
+        box-shadow: 0 3px 0 #fbbf24;
+      }
+      #put_btn:hover {
+        background-color: #fcd34d;
+      }
+
+      /* 4. 삭제 - 노랑 톤과 어울리는 살구/오렌지 옐로우 */
+      #delete_btn {
+        background-color: #ffedd5;
+        color: #9a3412;
+        border-color: #fdba74;
+        box-shadow: 0 3px 0 #fdba74;
+      }
+      #delete_btn:hover {
+        background-color: #fed7aa;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <button id="get_btn">조회</button>
+      <button id="post_btn">생성</button>
+      <button id="put_btn">수정</button>
+      <button id="delete_btn">삭제</button>
+    </div>
+    <script>
+      /* fetch Api
+            바닐라 자바스크립트에서 일반적으로 서버와의 통신에 사용하는 api
+            자체가 promise 객체를 갖으며, XMLttpReques 객체나 Promise(then, resolve(), reject())의
+            복잡한 사용단계를 간소화하여 사용이 간단하다.
+            response.json()을 이용하면 parse를 이용하지 않아도 json 문자열을 가져와 ㅏ잡스크립트 객체로 변함
+            그러나 json 문자열 생성시는 JSON.stringify(data)는 그대로 사용한다
+            형식 : 조회시는 객체를 생략
+            fetch(url, 생성 수정 삭제시 옵션 객체).then(response => response.json()).then(json => console.log(json))*/
+
+      //버튼 연결하기
+      const get_btn = document.getElementById("get_btn");
+      const post_btn = document.getElementById("get_btn");
+      const put_btn = document.getElementById("get_btn");
+      const delete_btn = document.getElementById("get_btn");
+      const url = "http://localhost:3000/posts";
+
+      //이벤트 핸들러 연결
+      get_btn.addEventListener("click", () => getData(url));
+      get_btn.addEventListener("click", () => postData(url));
+      get_btn.addEventListener("click", () => putData(url));
+      get_btn.addEventListener("click", () => deleteData(url));
+      //1.조회
+      function getData(url) {
+        //fetch(,).then((response)=>response.json()).then((json)=> 랜더링함수)
+        fetch("http://localhost:3000/posts")
+          .then((response) => response.json())
+          .then((json) => console.log(json));
+      }
+
+      //2. 생성
+      function postData(url) {
+        const newData = { title: "fetch_test", view: 150 };
+        fetch(url, {
+          method: "POST",
+          body: JSON.stringify(newData),
+          header: { "content-type": "application/json:chareset=utf-8" },
+        })
+          .then((response) => response.json())
+          .then((json) => console.log(json));
+      }
+      //3. 수정
+      function putData(url) {
+        const updateData = { title: "fetch_update", views: 3000 };
+        fetch(url + "/4pvnNI_xKac", {
+          method: "PUT",
+          body: JSON.stringify(updateData),
+          header: { "content-type": "application/json:chareset=utf-8" },
+        })
+          .then((response) => response.json())
+          .then((json) => console.log(json));
+      }
+      //4. 삭제
+      function deleteData(url) {
+        fetch(url + "/4pvnNI_xKac", {
+          method: "DELETE",
+        })
+          .then((response) => response.json())
+          .then((json) => console.log(json));
+      }
+    </script>
+  </body>
+</html>
