@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      /*
+      response에 온 결과가 나올때까지 기다릴게
+      (Promise~ then, resolve(), reject()) resolve- 통신 성공 reject - 통신 실패
+- 비동기 통신에서 서버로부터 응답이 왔을 때 호출함 함수에서 알 수 있게 약속해주는 함수이며,
+      결과를 리턴(받는 부분까지는 재활용 가능) 받은 후 결과를 나타내는 부분을
+      각각 작성하면 되므로 재활용이 쉬워진다.
+- 더군다나 비동기 통신을 하므로 결과를 return 할 경우 원하지 않는 데이터 (undefined 등) 가
+      결과로 나올 수 있는 문제 발생 이를 해결하고자 Promise 함수를 제공
+- 위에서 살펴보았듯이 결과를 나타내는 로직을 구현하는 부분이 함수 내부에서 달라져야 하므로
+      XMLHttpRequest 객체를 이용한 함수는 재활용이 어려운 구조
+      */
+      let url = "http://localhost:3000";
+      //조회(GET, 200)
+
+      const getData = (path) => {
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("GET", `http://localhost:3000/${path}`);
+          xhr.setRequestHeader("content-type", "application/json");
+          xhr.send();
+          xhr.onload = () => {
+            if (xhr.status === 200) {
+              const result = JSON.parse(xhr.response);
+              resolve(result);
+            } else {
+              reject(`실패 상태코드: ${xhr.status} ${xhr.statusText}`);
+            }
+          };
+        });
+      };
+
+      getData("posts").then(
+        (result) => {
+          console.log("hello");
+          console.log(result);
+        },
+        (error) => {
+          console.error(error);
+        },
+      );
+      //2. 생성(GET,201)
+      const postData = (target) => {
+        return new Promise((resolve, reject) => {
+          //1. 객체 생성
+          const xhr = new XMLHttpRequest();
+          //2. 준비 open()
+          xhr.open("POST", url + "/" + target);
+          //3. 컨텐트 타입 설정
+          xhr.setRequestHeader(
+            "content-type",
+            "application/json; charset=utf-8",
+          );
+
+          const newData = { title: "kongES", views: 2000 };
+          //4. 전송 send()
+          xhr.send(JSON.stringify(newData));
+          //5. onload() 함수 생성
+          xhr.onload = () => {
+            if (xhr.status === 200 || xhr.status === 201) {
+              //통신 성공
+              //출력 => 핵심
+              const result = JSON.parse(xhr.response);
+              resolve(result);
+            } else {
+              //통신 실패
+              reject(xhr.statusText);
+            }
+          };
+        });
+
+        postData("posts").then(
+          (resolve) => {
+            console.log(result);
+          },
+          (error) => {
+            console.error(xhr.statusText);
+          },
+        );
+        //1. 객체 생성
+        const xhr = new XMLHttpRequest();
+        //2. 준비 open()
+        xhr.open("POST", url + "/" + target);
+        //3. 컨텐트 타입 설정
+        xhr.setRequestHeader("content-type", "application/json; charset=utf-8");
+
+        const newData = { title: "kongES", views: 2000 };
+        //4. 전송 send()
+        xhr.send(JSON.stringify(newData));
+        //5. onload() 함수 생성
+        xhr.onload = () => {
+          if (xhr.status === 200 || xhr.status === 201) {
+            //통신 성공
+            //출력 => 핵심
+            const result = JSON.parse(xhr.response);
+            console.log(result);
+          } else {
+            //통신 실패
+            console.log("실패 상태코드:", xhr.status, xhr.statusText);
+          }
+        };
+      };
+      //2. 수정(PUT,200)
+      const putData = (id) => {
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          //2. 준비 open()
+          xhr.open("PUT", url + "/posts/" + id); //id
+          //3. 컨텐트 타입 설정
+          xhr.setRequestHeader(
+            "content-type",
+            "application/json; charset=utf-8",
+          );
+
+          const putData = { title: "kongES", views: 10000000 };
+          //4. 전송 send()
+          xhr.send(JSON.stringify(putData));
+          //5. onload() 함수 생성
+          xhr.onload = () => {
+            if (xhr.status === 200) {
+              //통신 성공
+              //출력 => 핵심
+              const result = JSON.parse(xhr.response);
+              console.log(result);
+            } else {
+              //통신 실패
+              console.log("실패 상태코드:", xhr.status, xhr.statusText);
+            }
+          };
+        });
+        //1. 객체 생성
+      };
+      putData("iaM97W-73EU").then(
+        (result) => console.log(result),
+        (error) => console.error(error),
+      );
+      //2. 삭제(DELETE,200)
+      const deleteData = (id) => {
+        return new Promise((resolve, reject) => {
+          //1. 객체 생성
+          const xhr = new XMLHttpRequest();
+          //2. 준비 open()
+          xhr.open("DELETE", url + "/posts/" + id); //id
+          //3. 컨텐트 타입 설정
+          xhr.setRequestHeader(
+            "content-type",
+            "application/json; charset=utf-8",
+          );
+
+          //4. 전송 send()
+          xhr.send();
+          //5. onload() 함수 생성
+          xhr.onload = () => {
+            if (xhr.status === 200) {
+              //통신 성공
+              //출력 => 핵심
+              const result = xhr.response;
+
+              resolve(result);
+            } else {
+              //통신 실패
+              reject(xhr.statusText);
+            }
+          };
+        });
+      };
+      putData("iaM97W-73EU").then(
+        (result) => console.log(result),
+        (error) => console.error(error),
+      );
+
+      // --- [테스트 방법] ---
+      // 1. 먼저 전체 데이터를 조회해보세요.
+      // getData("posts");
+
+      // 2. 존재하는 ID를 확인한 뒤 삭제 명령을 수행하세요 (예: id가 1이면 "posts/1")
+      // deleteData("posts/1");
+
+      /*단점
+1. 비동기 방식 => send()를 하고 나서 response가 올 때까지 기다리지 않는다.
+2. rendering하는데 약간의 제약이 있다.
+3. undefined가 발생한다*/
+    </script>
+  </body>
+</html>
