@@ -134,7 +134,7 @@
       const clubSelect = document.getElementById("clubSelect");
       const applyBtn = document.getElementById("applyBtn");
 
-      const url = "http://localhost:3000/club";
+      const url = "http://localhost:3000/clubs";
       //이벤트 핸들러
       applyBtn.addEventListener("click", () => {
         applyAction();
@@ -145,8 +145,20 @@
         let trTags = ["<option value = ''>---동아리를 선택하세요---</option>"];
         fetch(url)
           .then((response) => response.json())
-          .then((json) => {});
+          .then((clubs) =>
+            clubs.forEach((club) => {
+              trTags.push(
+                `<option value = "${club.name}">${club.name}</option>`,
+              );
+              clubSelect.innerHTML = trTags.join("");
+            }),
+          );
       }
+      loadPage(url);
+
+      //신청제출 => "clubs_add"에 이름, 부서, 시간
+      function applyAction() {}
+      //clearForm(), validationCheck() (유효성 체크)
     </script>
   </body>
 </html>
