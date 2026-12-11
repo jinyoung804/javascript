@@ -157,7 +157,49 @@
       loadPage(url);
 
       //신청제출 => "clubs_add"에 이름, 부서, 시간
-      function applyAction() {}
+      function applyAction() {
+        const id = document.getElementById("inputId");
+        const name = document.getElementById("selectName");
+
+        function validationCheck() {
+          if (name.value === "" || id.value === "") {
+            alert("데이터를 모두 입력해주세요");
+            return;
+          }
+        }
+        const xhr = new XMLHttpRequest();
+
+        xhr.open("POST", url + "/posts");
+
+        xhr.setRequestHeader("content-type", "application/json");
+
+        const newData = {
+          id: id.value,
+          name: name.value,
+        };
+        xhr.send(JSON.stringify(newData));
+
+        xhr.onload = () => {
+          if (xhr.status === 200 || xhr.status === 201) {
+            const result = JSON.parse(xhr.response);
+            console.log("추가 성공:", result);
+            id.value = "";
+            name.value = "";
+            getData(); // 목록 새로고침
+          } else {
+            console.log("실패 상태코드:", xhr.status, xhr.statusText);
+          }
+
+         function clearForm(url){
+            fetch(url, {
+              method:"DELETE",
+            })
+            .then((response) => response.json())
+            .then((json) => console.log(json))
+          }
+        };
+      }
+
       //clearForm(), validationCheck() (유효성 체크)
     </script>
   </body>
